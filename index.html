@@ -5,184 +5,46 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>NQ 2027 Setup Grader</title>
 <style>
-  :root {
-    --bg: #0d1117;
-    --card: #161b22;
-    --card-2: #1c222b;
-    --border: #30363d;
-    --text: #e6edf3;
-    --muted: #8b949e;
-    --accent: #58a6ff;
-    --green: #3fb950;
-    --yellow: #d29922;
-    --orange: #db6d28;
-    --red: #f85149;
-  }
+  :root { --bg: #0d1117; --card: #161b22; --card-2: #1c222b; --border: #30363d; --text: #e6edf3; --muted: #8b949e; --accent: #58a6ff; --green: #3fb950; --yellow: #d29922; --orange: #db6d28; --red: #f85149; }
   * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body {
-    margin: 0;
-    padding: 14px;
-    background: var(--bg);
-    color: var(--text);
-    display: flex;
-    justify-content: center;
-  }
-  .app {
-    width: 100%;
-    max-width: 480px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .grade-bar {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: sticky;
-    top: 10px;
-    z-index: 20;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
-  }
+  body { margin: 0; padding: 14px; background: var(--bg); color: var(--text); display: flex; justify-content: center; }
+  .app { width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 12px; }
+  .grade-bar { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 10px; z-index: 20; box-shadow: 0 8px 24px rgba(0,0,0,0.45); }
   .grade-left { display: flex; flex-direction: column; gap: 3px; }
   .grade-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
   .grade-verdict { font-size: 14px; font-weight: 600; }
   .grade-sub { font-size: 11px; color: var(--muted); }
-  .grade-badge {
-    min-width: 64px;
-    height: 54px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 26px;
-    font-weight: 800;
-    border: 1px solid var(--border);
-    background: var(--card-2);
-  }
-  .section {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 12px 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-  }
-  .sec-label {
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    color: var(--muted);
-    font-weight: 700;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
+  .grade-badge { min-width: 64px; height: 54px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800; border: 1px solid var(--border); background: var(--card-2); }
+  .section { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 9px; }
+  .sec-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
   .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
-  .pill-btn {
-    background: var(--card-2);
-    border: 1px solid var(--border);
-    color: var(--text);
-    padding: 8px 9px;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    text-align: center;
-    transition: all 0.14s ease;
-  }
+  .pill-btn { background: var(--card-2); border: 1px solid var(--border); color: var(--text); padding: 8px 9px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; text-align: center; transition: all 0.14s ease; }
   .pill-btn:hover { border-color: var(--accent); }
-  .pill-btn.active {
-    background: rgba(88, 166, 255, 0.16);
-    border-color: var(--accent);
-    color: #fff;
-  }
+  .pill-btn.active { background: rgba(88, 166, 255, 0.16); border-color: var(--accent); color: #fff; }
   .pill-btn.bull.active { background: rgba(63, 185, 80, 0.18); border-color: var(--green); }
   .pill-btn.bear.active { background: rgba(248, 81, 73, 0.18); border-color: var(--red); }
-
   .opp-list { display: flex; flex-direction: column; gap: 6px; }
-  .opp-row {
-    background: var(--card-2);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 7px 10px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    cursor: pointer;
-    min-height: 36px;
-    transition: all 0.14s ease;
-  }
+  .opp-row { background: var(--card-2); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; min-height: 36px; transition: all 0.14s ease; }
   .opp-row:hover { border-color: var(--accent); }
-  .opp-row.active {
-    background: rgba(88, 166, 255, 0.14);
-    border-color: var(--accent);
-  }
+  .opp-row.active { background: rgba(88, 166, 255, 0.14); border-color: var(--accent); }
   .opp-name { font-size: 12.5px; font-weight: 600; }
-  .tf-slide {
-    display: none;
-    gap: 4px;
-    align-items: center;
-  }
-  .opp-row:hover .tf-slide,
-  .opp-row.active .tf-slide {
-    display: flex;
-  }
-  .tf-chip {
-    font-size: 11px;
-    font-weight: 700;
-    padding: 3px 7px;
-    border-radius: 5px;
-    border: 1px solid var(--border);
-    background: var(--bg);
-    color: var(--muted);
-    cursor: pointer;
-  }
+  .tf-slide { display: none; gap: 4px; align-items: center; }
+  .opp-row:hover .tf-slide, .opp-row.active .tf-slide { display: flex; }
+  .tf-chip { font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: 5px; border: 1px solid var(--border); background: var(--bg); color: var(--muted); cursor: pointer; }
   .tf-chip:hover { color: #fff; border-color: var(--accent); }
-  .tf-chip.selected {
-    background: var(--accent);
-    color: #0d1117;
-    border-color: var(--accent);
-  }
-
+  .tf-chip.selected { background: var(--accent); color: #0d1117; border-color: var(--accent); }
   .check-list { display: flex; flex-direction: column; gap: 7px; }
-  .check-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 9px;
-    background: var(--card-2);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 8px 10px;
-    cursor: pointer;
-    user-select: none;
-  }
+  .check-item { display: flex; align-items: flex-start; gap: 9px; background: var(--card-2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; cursor: pointer; user-select: none; }
   .check-item:hover { border-color: #484f58; }
   .check-item input { margin-top: 2px; accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; }
   .check-text { display: flex; flex-direction: column; gap: 2px; }
   .check-main { font-size: 12.5px; font-weight: 600; }
   .check-desc { font-size: 11px; color: var(--muted); }
-
   .slider-wrap { display: flex; flex-direction: column; gap: 6px; }
   input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
   .slider-ticks { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); }
-
-  .reset-btn {
-    background: transparent;
-    border: 1px solid var(--border);
-    color: var(--muted);
-    padding: 9px;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    width: 100%;
-  }
+  .reset-btn { background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 9px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; width: 100%; }
   .reset-btn:hover { color: #fff; border-color: var(--muted); }
 </style>
 </head>
@@ -196,7 +58,6 @@
     </div>
     <div class="grade-badge" id="gradeBadge">A</div>
   </div>
-
   <div class="section">
     <div class="sec-label">1. Setup Pattern (Retest & Reject)</div>
     <div class="grid-2" id="patternGroup">
@@ -206,14 +67,12 @@
       <button class="pill-btn bear" data-val="bear_ifvg">Bearish Stacked IFVG+FVG</button>
     </div>
   </div>
-
   <div class="section">
     <div class="sec-label">2. Dealing Range vs. Breakout Trend</div>
     <div class="grid-2" id="regimeGroup">
       <button class="pill-btn active" data-val="range">Inside Dealing Range</button>
       <button class="pill-btn" data-val="trend">Trending Past Range</button>
     </div>
-
     <div id="rangeControls">
       <div class="grid-3" id="locationGroup" style="margin-top: 6px;">
         <button class="pill-btn" data-val="premium">In Premium</button>
@@ -228,15 +87,13 @@
         </div>
       </div>
     </div>
-
     <div id="trendControls" style="display:none; margin-top: 6px;">
       <div class="grid-2" id="pullbackLegGroup">
-        <button class="pill-btn active" data-val="early">Pullback #1–#2 (Fresh)</button>
+        <button class="pill-btn active" data-val="early">Pullback #1-#2 (Fresh)</button>
         <button class="pill-btn" data-val="extended">Leg 3+ / Overextended</button>
       </div>
     </div>
   </div>
-
   <div class="section">
     <div class="sec-label">3. Opposing FVG in 1:1 Path</div>
     <div class="opp-list" id="oppList">
@@ -268,7 +125,6 @@
       </div>
     </div>
   </div>
-
   <div class="section">
     <div class="sec-label">
       <span>4. Nearest DOL Relative to 1:1 TP</span>
@@ -283,244 +139,15 @@
       </div>
     </div>
   </div>
-
   <div class="section">
     <div class="sec-label" id="checklistHeader">5. Confluence & Discipline Checks</div>
     <div class="check-list" id="dynamicChecks"></div>
   </div>
-
   <button class="reset-btn" id="resetBtn">Uncheck All Boxes for Next Session</button>
 </div>
-
 <script>
-const state = {
-  pattern: "bull_fvg",
-  regime: "range",
-  location: "discount",
-  eqDelivery: "from_discount",
-  pullbackLeg: "early",
-  oppType: "clear",
-  mitigatedTf: "1m",
-  unmitigatedTf: "1m",
-  dolPts: 8,
-  checks: {
-    sweep: true,
-    displacement: true,
-    candleClose: true,
-    htfBias: true,
-    independent: true
-  }
-};
-
+const state = { pattern: "bull_fvg", regime: "range", location: "discount", eqDelivery: "from_discount", pullbackLeg: "early", oppType: "clear", mitigatedTf: "1m", unmitigatedTf: "1m", dolPts: 8, checks: { sweep: true, displacement: true, candleClose: true, htfBias: true, independent: true } };
 const checkDefs = {
-sweep: {
-title: "Prior Liquidity Sweep / SMT",
-rangeDesc: "Swept external high/low (LO.H/L, PDH/L, ITL) before setup",
-trendDesc: "Swept local swing liquidity prior to impulse (bonus fuel in trend)"
-},
-displacement: {
-title: "Strong Prior Displacement Momentum",
-rangeDesc: "Energetic impulse candles formed the FVG (not slow drift)",
-trendDesc: "Clean multi-candle breakout impulse with zero exhaustion wicks"
-},
-candleClose: {
-title: "Proper Candle Close & Buffered Stop",
-rangeDesc: "Full-bodied rejection close + 3–5 pt stop buffer (<= 80 pts)",
-trendDesc: "Compact rejection candle (not oversized into high/low) + buffered stop"
-},
-htfBias: {
-title: "4H / 1H / 15m HTF Bias Aligned",
-rangeDesc: "Trade aligns with pre-market 9:10 AM top-down directional bias",
-trendDesc: "1H & 15m structure aligned with breakout direction"
-},
-independent: {
-title: "100% Independent Read & Patience Pause",
-rangeDesc: "My own chart read (zero friend FOMO + paused if past 10:15 AM)",
-trendDesc: "Pre-sized R:R box before candle close (zero chasing)"
-}
-};
-function renderChecks() {
-const container = document.getElementById("dynamicChecks");
-const isBull = state.pattern.startsWith("bull");
-const isStacked = state.pattern.includes("ifvg");
-const header = document.getElementById("checklistHeader");
-header.textContent = isStacked
-? "5. " + (isBull ? "Bullish" : "Bearish") + " Stacked IFVG+FVG Checks"
-: "5. " + (isBull ? "Bullish" : "Bearish") + " Solo FVG Checks";
-container.innerHTML = "";
-Object.keys(checkDefs).forEach((key) => {
-const def = checkDefs[key];
-const label = document.createElement("label");
-label.className = "check-item";
-const desc = state.regime === "range" ? def.rangeDesc : def.trendDesc;
-const input = document.createElement("input");
-input.type = "checkbox";
-input.checked = state.checks[key];
-input.addEventListener("change", (e) => {
-state.checks[key] = e.target.checked;
-calculateGrade();
-});
-const textWrap = document.createElement("div");
-textWrap.className = "check-text";
-const mainSpan = document.createElement("span");
-mainSpan.className = "check-main";
-mainSpan.textContent = def.title;
-const descSpan = document.createElement("span");
-descSpan.className = "check-desc";
-descSpan.textContent = desc;
-textWrap.appendChild(mainSpan);
-textWrap.appendChild(descSpan);
-label.appendChild(input);
-label.appendChild(textWrap);
-container.appendChild(label);
-});
-}
-function calculateGrade() {
-const isBull = state.pattern.startsWith("bull");
-const isStacked = state.pattern.includes("ifvg");
-let score = isStacked ? 76 : 70;
-if (state.regime === "range") {
-if (isStacked) score += 6;
-if (state.location === "discount") {
-score += isBull ? 12 : -34;
-} else if (state.location === "premium") {
-score += !isBull ? 12 : -34;
-} else if (state.location === "eq") {
-if (isBull && state.eqDelivery === "from_discount") score += 8;
-else if (!isBull && state.eqDelivery === "from_premium") score += 8;
-else score -= 24;
-}
-} else {
-if (!isStacked) score += 5;
-if (state.pullbackLeg === "early") {
-score += 12;
-} else {
-score -= 28;
-}
-}
-if (state.oppType === "clear" || state.oppType === "ifvg") {
-score += 6;
-} else if (state.oppType === "mitigated") {
-const mitPen = { "1m": -1, "5m": -2, "15m": -3, "1H": -4, "4H": -5 };
-score += mitPen[state.mitigatedTf];
-} else if (state.oppType === "unmitigated") {
-const unmitPen = { "1m": -28, "5m": -24, "15m": -16, "1H": -7, "4H": -5 };
-score += unmitPen[state.unmitigatedTf];
-}
-const dol = state.dolPts;
-if (dol >= 5) {
-score += 6;
-} else if (dol >= 0) {
-score += 3;
-} else if (dol >= -4) {
-score -= 10;
-} else if (dol >= -10) {
-score -= 20;
-} else {
-score -= 32;
-}
-if (state.checks.sweep) {
-if (state.regime === "range") {
-score += isStacked ? 6 : 11;
-} else {
-score += 3;
-}
-} else {
-if (state.regime === "range") {
-score -= isStacked ? 4 : 12;
-} else {
-score -= 2;
-}
-}
-score += state.checks.displacement ? 6 : -16;
-score += state.checks.candleClose ? 5 : -18;
-score += state.checks.htfBias ? 4 : -6;
-score += state.checks.independent ? 4 : -14;
-score = Math.max(0, Math.min(100, Math.round(score)));
-let grade = "F";
-let verdict = "Hard Skip — Do Not Click";
-let color = "var(--red)";
-if (score >= 95) { grade = "A+"; verdict = "A+ Textbook Setup — Execute"; color = "var(--green)"; }
-else if (score >= 88) { grade = "A"; verdict = "High-Probability Setup — Execute"; color = "var(--green)"; }
-else if (score >= 81) { grade = "A-"; verdict = "Valid Playbook Trade — Execute"; color = "var(--green)"; }
-else if (score >= 74) { grade = "B+"; verdict = "Playable — Only If Clean"; color = "var(--yellow)"; }
-else if (score >= 67) { grade = "B"; verdict = "Marginal / Chop Risk — Better to Skip"; color = "var(--yellow)"; }
-else if (score >= 58) { grade = "C"; verdict = "Low Probability — Pass"; color = "var(--orange)"; }
-else if (score >= 48) { grade = "D"; verdict = "Rule Violation — Skip"; color = "var(--red)"; }
-const badge = document.getElementById("gradeBadge");
-badge.textContent = grade;
-badge.style.color = color;
-badge.style.borderColor = color;
-document.getElementById("verdictText").textContent = verdict;
-document.getElementById("verdictText").style.color = color;
-document.getElementById("scoreText").textContent = "Score: " + score + " / 100";
-}
-function bindGroup(groupId, stateKey, callback) {
-const group = document.getElementById(groupId);
-group.querySelectorAll(".pill-btn").forEach((btn) => {
-btn.addEventListener("click", () => {
-group.querySelectorAll(".pill-btn").forEach((b) => b.classList.remove("active"));
-btn.classList.add("active");
-state[stateKey] = btn.dataset.val;
-if (callback) callback();
-calculateGrade();
-});
-});
-}
-bindGroup("patternGroup", "pattern", () => { renderChecks(); });
-bindGroup("regimeGroup", "regime", () => {
-document.getElementById("rangeControls").style.display = state.regime === "range" ? "block" : "none";
-document.getElementById("trendControls").style.display = state.regime === "trend" ? "block" : "none";
-renderChecks();
-});
-bindGroup("locationGroup", "location", () => {
-document.getElementById("eqDeliveryWrap").style.display = state.location === "eq" ? "block" : "none";
-});
-bindGroup("eqDeliveryGroup", "eqDelivery");
-bindGroup("pullbackLegGroup", "pullbackLeg");
-document.querySelectorAll(".opp-row").forEach((row) => {
-row.addEventListener("click", () => {
-document.querySelectorAll(".opp-row").forEach((r) => r.classList.remove("active"));
-row.classList.add("active");
-state.oppType = row.dataset.opp;
-calculateGrade();
-});
-});
-document.querySelectorAll(".tf-chip").forEach((chip) => {
-chip.addEventListener("click", (e) => {
-e.stopPropagation();
-const parentRow = chip.closest(".opp-row");
-document.querySelectorAll(".opp-row").forEach((r) => r.classList.remove("active"));
-parentRow.classList.add("active");
-state.oppType = parentRow.dataset.opp;
-parentRow.querySelectorAll(".tf-chip").forEach((c) => c.classList.remove("selected"));
-chip.classList.add("selected");
-if (state.oppType === "mitigated") state.mitigatedTf = chip.dataset.tf;
-if (state.oppType === "unmitigated") state.unmitigatedTf = chip.dataset.tf;
-calculateGrade();
-});
-});
-const dolSlider = document.getElementById("dolSlider");
-const dolLabel = document.getElementById("dolValLabel");
-dolSlider.addEventListener("input", () => {
-const val = parseInt(dolSlider.value, 10);
-state.dolPts = val;
-if (val > 0) {
-dolLabel.textContent = "+" + val + (val === 25 ? "+" : "") + " pts (Behind DOL)";
-dolLabel.style.color = "var(--green)";
-} else if (val === 0) {
-dolLabel.textContent = "0 pts (Directly On DOL)";
-dolLabel.style.color = "var(--accent)";
-} else {
-dolLabel.textContent = val + (val === -25 ? "+" : "") + " pts (Past DOL)";
-dolLabel.style.color = val >= -4 ? "var(--yellow)" : "var(--red)";
-}
-calculateGrade();
-});
-document.getElementById("resetBtn").addEventListener("click", () => {
-Object.keys(state.checks).forEach((k) => (state.checks[k] = false));
-renderChecks();
-calculateGrade();
-});
-renderChecks();
-calculateGrade();
+  sweep: { title: "Prior Liquidity Sweep / SMT", rangeDesc: "Swept external high/low (LO.H/L, PDH/L, ITL) before setup", trendDesc: "Swept local swing liquidity prior to impulse (bonus fuel in trend)" },
+  displacement: { title: "Strong Prior Displacement Momentum", rangeDesc: "Energetic impulse candles formed the FVG (not slow drift)", trendDesc: "Clean multi-candle breakout impulse with zero exhaustion wicks" },
+
